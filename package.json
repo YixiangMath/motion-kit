@@ -1,0 +1,44 @@
+{
+  "name": "motion-kit",
+  "version": "1.0.0",
+  "description": "Copy-paste motion primitives for the web - entrance, exit, stagger and scroll reveal - as plain CSS with a 2 kB helper.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./motion.css": "./src/motion.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "motion",
+    "animation",
+    "css",
+    "transitions",
+    "scroll-reveal",
+    "stagger",
+    "design-system"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Vinay Kumar",
+    "url": "https://github.com/vinay-tr"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinay-tr/motion-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vinay-tr/motion-kit/issues"
+  }
+}

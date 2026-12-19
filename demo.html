@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motion-kit demo</title>
+<link rel="stylesheet" href="src/motion.css">
+<style>
+  :root { --bg: #070C15; --panel: #0F1727; --line: #1E2A3F; --ink: #E6EDF7; --muted: #8698B4; --gold: #C9A227; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 8px; }
+  h2 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 48px 0 16px; }
+  p { color: var(--muted); max-width: 62ch; }
+  code { background: #0B1220; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; font-size: 13px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+  .tall { display: grid; gap: 10px; }
+  .tall .card { border-color: transparent; }
+  .mk-reveal { border-color: var(--line); }
+  .mk-reveal.is-visible { border-color: var(--gold); }
+  button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>motion-kit</h1>
+  <p>Entrance, stagger and scroll reveal in plain CSS. Reload the page to replay the entrance. Scroll to trigger the reveals. Toggle your OS "reduce motion" setting and reload — everything shows its end state immediately.</p>
+
+  <h2>Entrance</h2>
+  <div class="row">
+    <span class="chip mk mk-fade-in">fade-in</span>
+    <span class="chip mk mk-fade-up">fade-up</span>
+    <span class="chip mk mk-fade-down">fade-down</span>
+    <span class="chip mk mk-scale-in">scale-in</span>
+    <span class="chip mk mk-blur-in">blur-in</span>
+  </div>
+
+  <h2>Stagger — one line of JS, CSS does the timing</h2>
+  <div class="grid mk-stagger" id="stagger-demo">
+    <div class="card mk mk-fade-up"><h3>01</h3><p>--mk-i is set per child</p></div>
+    <div class="card mk mk-fade-up"><h3>02</h3><p>delay = index × step</p></div>
+    <div class="card mk mk-fade-up"><h3>03</h3><p>no frame loop</p></div>
+    <div class="card mk mk-fade-up"><h3>04</h3><p>cap it for long lists</p></div>
+    <div class="card mk mk-fade-up"><h3>05</h3><p>reduced motion honoured</p></div>
+    <div class="card mk mk-fade-up"><h3>06</h3><p>~2 kB of CSS</p></div>
+  </div>
+
+  <h2>Scroll reveal — IntersectionObserver, unobserve after first hit</h2>
+  <div class="tall" id="reveal-demo">
+    <div class="card"><h3>Reveals on scroll</h3><p>Starts hidden, stays in layout, no layout shift when it appears.</p></div>
+    <div class="card"><h3>Reveals on scroll</h3><p>Once is the default; pass <code>once: false</code> to replay on scroll back.</p></div>
+    <div class="card"><h3>Reveals on scroll</h3><p>Reduced motion skips the observer entirely.</p></div>
+  </div>
+
+  <h2>Retune without touching CSS</h2>
+  <p>Set these on any ancestor:</p>
+  <div class="row">
+    <span class="chip">--mk-dur: 420ms</span>
+    <span class="chip">--mk-delay: 0ms</span>
+    <span class="chip">--mk-ease: cubic-bezier(.22,.61,.36,1)</span>
+    <span class="chip">--mk-dist: 16px</span>
+    <span class="chip">--mk-stagger-step: 60ms</span>
+  </div>
+  <div class="row"><button id="replay">Replay entrance</button></div>
+</main>
+
+<script type="module">
+  import { reveal, stagger } from "./src/index.js";
+
+  stagger("#stagger-demo", { step: 70, maxDelay: 280 });
+  reveal("#reveal-demo > .card");
+
+  document.getElementById("replay").addEventListener("click", () => {
+    // Re-trigger the entrance animations without a framework.
+    for (const el of document.querySelectorAll(".mk")) {
+      el.style.animation = "none";
+      void el.offsetHeight;
+      el.style.animation = "";
+    }
+  });
+</script>
+</body>
+</html>

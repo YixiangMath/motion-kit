@@ -1,0 +1,126 @@
+/*
+ * motion-kit - entrance, exit, stagger and scroll reveal in plain CSS.
+ * No build step, no framework, ~2 kB unminified.
+ *
+ * Every primitive reads three custom properties so a single element or a whole
+ * section can be retuned without touching the CSS:
+ *   --mk-dur     animation duration      (default 420ms)
+ *   --mk-delay   delay                   (default 0ms)
+ *   --mk-ease    timing function         (default a soft overshoot-free curve)
+ */
+
+:root {
+  --mk-dur: 420ms;
+  --mk-delay: 0ms;
+  --mk-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --mk-dist: 16px;
+  --mk-stagger-step: 60ms;
+}
+
+.mk {
+  animation-duration: var(--mk-dur);
+  animation-delay: var(--mk-delay);
+  animation-timing-function: var(--mk-ease);
+  animation-fill-mode: both;
+}
+
+/* Entrance ------------------------------------------------------------- */
+
+.mk-fade-in { animation-name: mk-fade-in; }
+
+.mk-fade-up {
+  animation-name: mk-fade-up;
+}
+
+.mk-fade-down { animation-name: mk-fade-down; }
+
+.mk-scale-in {
+  animation-name: mk-scale-in;
+  --mk-from-scale: 0.94;
+}
+
+.mk-blur-in { animation-name: mk-blur-in; }
+
+@keyframes mk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mk-fade-up {
+  from { opacity: 0; transform: translate3d(0, var(--mk-dist), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mk-fade-down {
+  from { opacity: 0; transform: translate3d(0, calc(var(--mk-dist) * -1), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mk-scale-in {
+  from { opacity: 0; transform: scale(var(--mk-from-scale, 0.94)); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mk-blur-in {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* Stagger -------------------------------------------------------------- */
+
+/*
+ * Add .mk-stagger to the parent and .mk to each child. index.js (or the server)
+ * sets --mk-i; the delay is derived here so there is no JavaScript in the loop.
+ */
+.mk-stagger > * {
+  animation-delay: calc(var(--mk-i, 0) * var(--mk-stagger-step));
+}
+
+/* Scroll reveal -------------------------------------------------------- */
+
+/*
+ * Paired with motionKit.reveal(). The element starts hidden but stays in the
+ * layout, and .is-visible triggers the transition. Using a transition rather
+ * than an animation means re-revealing on scroll back up is free.
+ */
+.mk-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--mk-dist), 0);
+  transition:
+    opacity var(--mk-dur) var(--mk-ease) var(--mk-delay),
+    transform var(--mk-dur) var(--mk-ease) var(--mk-delay);
+  will-change: opacity, transform;
+}
+
+.mk-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Exit ----------------------------------------------------------------- */
+
+.mk-exit {
+  animation-direction: reverse;
+  animation-fill-mode: forwards;
+}
+
+/* Accessibility -------------------------------------------------------- */
+
+/*
+ * Non-negotiable. Motion is decoration; for anyone who has asked their OS to
+ * reduce it, show the end state immediately.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mk,
+  .mk-stagger > *,
+  .mk-reveal {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
