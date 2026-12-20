@@ -34,6 +34,9 @@
 
 .mk-fade-down { animation-name: mk-fade-down; }
 
+.mk-slide-left { animation-name: mk-slide-left; }
+.mk-slide-right { animation-name: mk-slide-right; }
+
 .mk-scale-in {
   animation-name: mk-scale-in;
   --mk-from-scale: 0.94;
@@ -53,6 +56,16 @@
 
 @keyframes mk-fade-down {
   from { opacity: 0; transform: translate3d(0, calc(var(--mk-dist) * -1), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mk-slide-left {
+  from { opacity: 0; transform: translate3d(var(--mk-dist), 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes mk-slide-right {
+  from { opacity: 0; transform: translate3d(calc(var(--mk-dist) * -1), 0, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 

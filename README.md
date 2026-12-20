@@ -27,6 +27,7 @@ reveal("#sections > .card");                      // reveal on scroll
 | --- | --- |
 | `.mk-fade-in` | Opacity only — the least attention-seeking entrance |
 | `.mk-fade-up` / `.mk-fade-down` | Opacity plus a short translate |
+| `.mk-slide-left` / `.mk-slide-right` | Fade in while moving in the named direction by `--mk-dist` (default `16px`) |
 | `.mk-scale-in` | 0.94 → 1, for cards and dialogs |
 | `.mk-blur-in` | Blur 8px → 0, for hero text and images |
 | `.mk-reveal` + `.is-visible` | Transition-based scroll reveal (re-reveal is free) |
@@ -41,7 +42,7 @@ Retune anything per section instead of editing CSS:
 
 ## The two rules this library is built on
 
-1. **Duration lives in a variable, not in a class name.** Twenty bespoke animations is how a design system rots; five primitives with tunable timing is how it survives.
+1. **Duration lives in a variable, not in a class name.** Use the same primitives with different timing across your design system.
 2. **Reduced motion is not optional.** Every primitive collapses to its end state under `prefers-reduced-motion: reduce`, and `reveal()` skips the observer entirely.
 
 ## Helper API
